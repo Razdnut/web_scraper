@@ -1,0 +1,24 @@
+# Dipendenze per Web Scraper
+
+# Scraping base
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Scraping avanzato con JavaScript
+selenium>=4.15.0
+
+# Gestione dati
+pandas>=2.1.0
+
+# Utilità
+python-dotenv>=1.0.0
+
+# Rate limiting e retry
+tenacity>=8.2.0
+
+# Parsing avanzato
+html5lib>=1.1
+
+# Export dati
+openpyxl>=3.1.0

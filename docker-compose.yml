@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  web-scraper:
+    build: .
+    container_name: web-scraper-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      # Monta la directory results per persistere i dati
+      - ./results:/app/results
+      # Monta i file di configurazione (opzionale)
+      - ./configs:/app/configs
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      # Configurazioni Chrome per Docker
+      - CHROME_BIN=/usr/bin/google-chrome
+      - CHROMEDRIVER_PATH=/usr/local/bin/chromedriver
+    restart: unless-stopped
+    networks:
+      - scraper-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Limiti di risorse (opzionale)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+
+networks:
+  scraper-network:
+    driver: bridge
